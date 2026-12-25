@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 工作区本地文件（grape worktree 辅助，不入库）
+.git-askpass.sh
+.project-info/
+.skills/
+
+# 本地中间产物（Cookie、调试输出、运行结果等，均不入库）
+cookies*.json
+*cookies*.json
+result*.json
+debug*.json
+*.local.json
+*.tmp.json
+
+# 本地环境变量与真实凭据（.env / .env.local 等一律不入库；.env.example 模板保留入库）
+.env
+.env.*
+!.env.example
+
+# 下载的图片与大图缓存（已入库的 8 张示例图保留，新下载图片不入库）
+hot_topic_search/images/*
+xiaohongshu_workflow/images/
+
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp

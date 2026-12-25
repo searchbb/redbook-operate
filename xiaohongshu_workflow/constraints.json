@@ -1,0 +1,20 @@
+{
+  "max_publish_per_session": 3,
+  "max_reply_per_session": 10,
+  "jitter_ratio": 0.3,
+  "risk_selectors": [
+    ".captcha-container",
+    "#captcha",
+    ".verify-wrap",
+    ".slider-captcha",
+    "iframe[src*='captcha']"
+  ],
+  "risk_texts": [
+    "拖动滑块验证",
+    "请完成安全验证",
+    "滑动验证",
+    "安全验证",
+    "访问受限",
+    "操作频繁"
+  ]
+}

@@ -1,0 +1,9 @@
+# 运行依赖（scripts/ 系列脚本）
+# CDP 通信（同步脚本用 websocket-client，异步脚本用 websockets）
+websocket-client>=1.6.0
+websockets>=12.0
+
+# 测试
+pytest>=7.0.0
+
+# 说明：Linux 环境验证（CDP 发布）；Windows 仅部分归档脚本可用（含 .ps1 辅助脚本）。

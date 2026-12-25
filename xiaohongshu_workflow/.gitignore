@@ -1,0 +1,11 @@
+# Cookie 配置（含敏感认证信息，禁止提交）
+scripts/cookies.json
+
+# 采集数据和报告（运行时生成）
+reports/traffic_data_*.json
+reports/traffic_report_*.md
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/

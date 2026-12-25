@@ -1,0 +1,116 @@
+{
+  "skill_id": "xiaohongshu_workflow",
+  "version": "1.0.0",
+  "updated_at": "2026-07-30T03:28:58.129096+00:00",
+  "entries": [
+    {
+      "id": "ev_7fa609ae",
+      "source": "user_intent",
+      "timestamp": "2026-07-16T07:26:35.005513+00:00",
+      "context": "生成小红书笔记标题时，标题字数（含标点和emoji）必须小于20个字，否则超过20字的标题会被截断或导致发布失败",
+      "change": {
+        "section": "Constraints",
+        "action": "append",
+        "content": "生成小红书笔记标题时，务必确保标题总字数（含标点和emoji）不超过20个字。小红书发布页的标题输入框右侧有\"x/20\"字数计数器，超过20字的标题会显示为超限状态（如\"30/20\"），导致发布按钮无法正常提交，笔记发布失败。\n\n在生成标题后，必须用代码统计字符数确保 ≤20。例如合规标题：\n- 「梅西两助攻！阿根廷又绝杀挺进决赛🔥」（17字）\n- 「阿根廷2-1淘汰英格兰！梅西两助攻封神✨」（18字）\n\n超限标题示例（不可用）：\n- 「梅西两助攻+劳塔罗绝杀！🇦🇷阿根廷又双叒绝杀挺进决赛🔥」（30字×）\n\n注意：统计的是字符数（含中文、英文、标点、空格、emoji），不是字数。",
+        "target": "body"
+      },
+      "applied": false,
+      "score": 0.6,
+      "usage_stats": {
+        "times_presented": 1,
+        "times_used": 0,
+        "times_positive": 0,
+        "times_negative": 0,
+        "last_presented_at": "2026-07-29T08:53:24.531550+00:00"
+      },
+      "summary": "生成小红书笔记标题时，标题字数（含标点和emoji）必须小于20个字，否则超过20字的标题会被截断或导致发布失败"
+    },
+    {
+      "id": "ev_9b3d1eb8",
+      "source": "user_intent",
+      "timestamp": "2026-07-30T03:13:20.172315+00:00",
+      "context": "技能描述应识别\"回复小红书评论\"\"帮我回复小红书最新的评论\"等用户输入，自动触发查看评论和回复评论流程",
+      "change": {
+        "section": "Instructions",
+        "action": "append",
+        "content": "在技能 description 中增加评论回复意图识别关键词，确保以下用户输入能自动触发查看评论 + 回复评论流程：\n- 「回复小红书评论」\n- 「帮我回复小红书最新的评论」\n- 「回复小红书评论」\n- 「回复下最新的小红书评论」\n- 「回复小红书未回复的评论」\n\n当前 description 仅识别「小红书」「发笔记」「发布小红书」「发帖到小红书」等发布意图，缺少评论回复意图的触发词。应在 description 末尾追加：当用户提到「回复小红书评论」「帮我回复小红书最新的评论」「回复小红书未回复的评论」等意图时，自动触发查看评论并回复评论的流程。",
+        "target": "description"
+      },
+      "applied": false,
+      "score": 0.6,
+      "usage_stats": {
+        "times_presented": 0,
+        "times_used": 0,
+        "times_positive": 0,
+        "times_negative": 0
+      },
+      "summary": "技能描述应识别\"回复小红书评论\"\"帮我回复小红书最新的评论\"等用户输入，自动触发查看评论和回复评论流程"
+    },
+    {
+      "id": "ev_35526f09",
+      "source": "user_intent",
+      "timestamp": "2026-07-30T03:13:20.172338+00:00",
+      "context": "查看评论时需筛选未回复过的评论，排除已回复的对话，避免重复回复已处理评论",
+      "change": {
+        "section": "Workflow",
+        "action": "append",
+        "content": "查看评论流程中，提取评论列表后必须筛选出未回复过的评论，排除已回复的对话。\n\n具体做法：\n1. 遍历每个评论 container，检查是否包含已回复标记（如「已回复」文本、回复内容区域、或回复按钮状态变化）\n2. 仅保留未回复的评论进入回复队列\n3. 在输出评论列表时标注每条评论的回复状态（未回复/已回复）\n\n注意：小红书通知页的评论列表可能混合已回复和未回复的评论，不筛选会导致重复回复或遗漏新评论。",
+        "target": "body"
+      },
+      "applied": false,
+      "score": 0.6,
+      "usage_stats": {
+        "times_presented": 1,
+        "times_used": 0,
+        "times_positive": 0,
+        "times_negative": 0,
+        "last_presented_at": "2026-07-30T03:28:58.099954+00:00"
+      },
+      "summary": "查看评论时需筛选未回复过的评论，排除已回复的对话，避免重复回复已处理评论"
+    },
+    {
+      "id": "ev_82da2c34",
+      "source": "user_intent",
+      "timestamp": "2026-07-30T03:13:20.172352+00:00",
+      "context": "回复评论时必须按 container 索引精确定位每条评论，在对应容器内查找回复按钮，发送按钮只匹配\"发送/提交\"避免误点评论列表中的\"回复\"按钮，每条回复间清理残留对话框防止串扰",
+      "change": {
+        "section": "Troubleshooting",
+        "action": "append",
+        "content": "回复评论时位置不能错乱，必须遵循以下精确定位规则：\n\n1. **按 container 索引定位**：使用 `.container` 选择器获取所有评论容器，按索引（idx=0, idx=1, ...）精确定位每条评论，不使用关键词模糊匹配。\n\n2. **回复按钮在对应容器内查找**：对 container[idx] 调用 querySelector 查找「回复」按钮，确保点击的是该条评论的回复按钮，而非其他评论的。\n\n3. **发送按钮只匹配\"发送/提交\"**：点击发送时，只匹配文本内容为「发送」或「提交」的按钮，排除评论列表中的「回复」按钮，避免误点导致位置错乱。\n\n4. **每条回复间清理残留对话框**：每条评论回复完成后，检查并关闭可能残留的对话框/输入框，防止下一条评论的回复操作串扰到上一条。\n\n5. **回复后验证**：每条回复发送后，读取对应 container 的文本内容验证回复是否成功写入。\n\n**反面案例**：首次尝试使用关键词模糊匹配评论内容来定位回复按钮，导致回复内容发到了错误的评论上（用户反馈\"回复的位置有问题\"）。改用 container 索引精确定位后问题解决。",
+        "target": "body"
+      },
+      "applied": false,
+      "score": 0.6,
+      "usage_stats": {
+        "times_presented": 1,
+        "times_used": 0,
+        "times_positive": 0,
+        "times_negative": 0,
+        "last_presented_at": "2026-07-30T03:28:58.101359+00:00"
+      },
+      "summary": "回复评论时必须按 container 索引精确定位每条评论，在对应容器内查找回复按钮，发送按钮只匹配\"发送/提交\"避免误点评论列表中的\"回复\"按钮，每条回复间清理残留对话框防止串扰"
+    },
+    {
+      "id": "ev_anti_risk_24",
+      "source": "issue",
+      "timestamp": "2026-10-20T00:00:00.000000+00:00",
+      "context": "小红书对自动化行为有严格风控（设备指纹、活动比率监控、时序模式分析），所有 CDP 自动化操作必须启用防风控能力（随机延迟/会话上限/风控熔断/指纹伪装/原生点击），否则易被风控拦截",
+      "change": {
+        "section": "Anti-Risk",
+        "action": "append",
+        "content": "所有 CDP 自动化操作必须启用防风控能力（scripts/anti_risk.py，Issue #24）：\n\n1. **操作间随机延迟**：每步 CDP 操作间使用 `random_delay` / `random_delay_sync`（默认 ±30% jitter），禁止使用固定 `sleep` 产生规律时序。\n2. **会话操作上限**：发布 ≤3 篇/会话、评论回复 ≤10 条/会话（`constraints.json` 可配置），达到上限必须停止，禁止绕过。\n3. **风控实时熔断**：进入发布页、发布前、发布后等关键节点必须用 `RiskDetector` 检测滑块验证码/风控提示；返回 `RISK_DETECTED` 时立即暂停并返回状态，不得自动破解滑块。\n4. **指纹伪装**：CDP 连接建立后必须先调用 `setup_fingerprint` / `setup_fingerprint_sync` 设置 UA / navigator / viewport。\n5. **原生输入事件**：点击操作优先使用 `native_click` / `native_click_sync`（`Input.dispatchMouseEvent`），JS `.click()` 仅作为取不到坐标时的 fallback。\n\n统一入口 `scripts/run.py` 已内置以上能力（`AntiRiskGuard`）。",
+        "target": "body"
+      },
+      "applied": true,
+      "score": 0.8,
+      "usage_stats": {
+        "times_presented": 1,
+        "times_used": 1,
+        "times_positive": 0,
+        "times_negative": 0,
+        "last_presented_at": "2026-10-20T00:00:00.000000+00:00"
+      },
+      "summary": "所有 CDP 自动化操作必须启用防风控能力（随机延迟/会话上限/风控熔断/指纹伪装/原生点击）"
+    }
+  ]
+}
